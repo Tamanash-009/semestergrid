@@ -4,6 +4,22 @@
 
 A lightweight timetable that helps students see actual time conflicts before they become missed classes. No account, database, subscription, AI API or data collection. This is a newly reconstructed source release rather than a byte-identical restoration of the earlier temporary build.
 
+## App preview
+
+![Actual weekly view with sample classes and a detected conflict](docs/weekly-desktop.png)
+
+| Mobile timetable | Class editor |
+| --- | --- |
+| ![Phone-width timetable](docs/weekly-390.png) | ![Phone-width class editor](docs/entry-mobile.png) |
+
+[Actual QA results](docs/QA.md) · [Sample printable PDF](docs/sample-print.pdf)
+
+## Who it is for and why it matters
+
+**Students, tutors and campus organizers** with recurring weekly classes, labs and study commitments can use SemesterGrid to catch time collisions before they become missed sessions. View a complete week or filter one day, identify exactly which entries overlap, then share an A4 printout or import a dated calendar export manually.
+
+Unlike a generic calendar list, the planner checks real overlap pairs rather than treating adjacent classes as conflicts. No calendar account or server sync is required.
+
 ## A simple workflow
 
 1. Add a recurring class, lab or personal block with a day, start/end time and optional room.
@@ -29,15 +45,19 @@ For browser checks, install Playwright Python and a compatible Chromium binary s
 
 ## Architecture
 
+```mermaid
+flowchart TD
+    A[Class or validated backup] --> B[app.js DOM and state controls]
+    B --> C[model.js validation and conflict pairs]
+    C --> D[Weekly view and day filters]
+    B --> E[Browser local storage]
+    C --> F[Dated UTC iCalendar export]
+    D --> G[Browser print]
+    H[build.mjs static dist] --> I[Service worker offline shell]
+    I --> B
 ```
-public/index.html + style.css
-     |-- app.js: DOM, local state, dialog controls, download
-     |-- model.js: validation, overlap, date bounds, ICS serialization
-     |-- sw.js: scoped cache for offline shell
-     |-- manifest.webmanifest + original app icons
-tests/model.test.mjs + tests/browser.py
-build.mjs -> dist
-```
+
+The HTML and CSS define the UI, `public/app.js` manages browser events and state, and `public/model.js` provides the validation, overlap detection and ICS serialization logic. The manifest and service worker support an installable, cached static app.
 
 ## Security and privacy
 
@@ -55,16 +75,6 @@ Browser-local storage does not encrypt data. Do not store personal details you w
 
 The interface uses paper-like warm ivory, a restrained green typographic palette and type-colored calendar cards. The actual overlap explanation accompanies colored borders, and keyboard-operable native dialogs, explicit labels and reduced-motion support are built in. The app overview, splash treatment, installable manifest, loading state, empty state and error handling are all part of the implementation.
 
-
-## Preview
-
-![Actual weekly view with sample classes and a detected conflict](docs/weekly-desktop.png)
-
-| Mobile timetable | Class editor |
-| --- | --- |
-| ![Phone-width timetable](docs/weekly-390.png) | ![Phone-width class editor](docs/entry-mobile.png) |
-
-[Actual QA results](docs/QA.md) · [Sample printable PDF](docs/sample-print.pdf)
 
 ## Release verification
 
