@@ -1,5 +1,7 @@
 # SemesterGrid / Weekly planner
 
+**[Open the live app](https://semestergrid.vercel.app/)** · [Verified QA](docs/QA.md)
+
 A lightweight timetable that helps students see actual time conflicts before they become missed classes. No account, database, subscription, AI API or data collection. This is a newly reconstructed source release rather than a byte-identical restoration of the earlier temporary build.
 
 ## A simple workflow
@@ -21,7 +23,7 @@ npm run build
 npm run serve
 ```
 
-Open http://localhost:8011. This is a static zero-runtime-dependency app. Static host output: `dist/`; Vercel configuration is supplied with a restricted CSP and no server-side endpoints. Install on compatible browsers through the standard PWA control if available.
+Open http://localhost:8011. This is a static zero-runtime-dependency app. Static host output: `dist/`; Vercel deployment serves a restricted CSP and no server-side endpoints. Install on compatible browsers through the standard PWA control if available.
 
 For browser checks, install Playwright Python and a compatible Chromium binary separately. Run `python tests/browser.py` with the server active. The suite tests core workflows rather than simulated UI. See the QA record for which checks were actually completed. No physical device or calendar-app import is claimed.
 
@@ -63,3 +65,7 @@ The interface uses paper-like warm ivory, a restrained green typographic palette
 | ![Phone-width timetable](docs/weekly-390.png) | ![Phone-width class editor](docs/entry-mobile.png) |
 
 [Actual QA results](docs/QA.md) · [Sample printable PDF](docs/sample-print.pdf)
+
+## Release verification
+
+Public production demo: https://semestergrid.vercel.app/. Signed-out 390px Chromium smoke verified the fictional 7-class schedule, one overlap, actual seven-event dated UTC ICS download, no horizontal overflow and no JavaScript page errors. All nine deployed static assets matched the locally verified build byte-for-byte. Cold offline reload and offline writes were verified locally; hosted offline, real calendar import and physical phone installation have not been verified.
